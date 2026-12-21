@@ -7,70 +7,188 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="format-detection" content="telephone=no" />
-    <title>Mini App — Скоро здесь что-то будет</title>
-
-    <!-- Официальный Telegram WebApp SDK -->
+    <title>Дом Игоря — Тамагочи и трекер привычек</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css?v=2" />
   </head>
   <body>
-    <main class="screen" role="main">
-      <div class="glow" aria-hidden="true"></div>
-
-      <section class="content">
-        <div class="status-pill" id="statusPill" aria-live="polite">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">Запуск…</span>
-        </div>
-
-        <div class="logo-wrap" aria-hidden="true">
-          <div class="logo-ring"></div>
-          <div class="logo-core">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l1.9 5.8L20 10.7l-4.6 3.7L17 20l-5-3.2L7 20l1.6-5.6L4 10.7l6.1-1.9L12 3z" />
-            </svg>
-          </div>
-        </div>
-
-        <h1 class="title">Скоро здесь<br />что-то будет</h1>
-        <p class="subtitle" id="subtitle">
-          Каркас Telegram Mini App готов и ждёт первых идей.
-        </p>
-
-        <button class="action-btn" id="checkBtn" type="button">
-          Проверить Telegram SDK
+    <div id="app" class="app-shell">
+      <!-- Верхняя панель -->
+      <header class="topbar">
+        <button class="profile-chip" id="profileBtn" type="button" title="Профиль и тест норм">
+          <span class="profile-avatar-dot">
+            <img src="./assets/igor-avatar.webp" alt="Игорь" />
+          </span>
+          <span class="profile-meta">
+            <strong id="headerName">Игорь</strong>
+            <small id="headerStreak">🔥 0 дн.</small>
+          </span>
         </button>
 
-        <div class="info-card" id="infoCard" hidden>
-          <div class="info-row">
-            <span class="info-label">Среда</span>
-            <span class="info-value" id="envValue">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Платформа</span>
-            <span class="info-value" id="platformValue">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Версия SDK</span>
-            <span class="info-value" id="versionValue">—</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">Тема</span>
-            <span class="info-value" id="themeValue">—</span>
-          </div>
-          <div class="info-row" id="userRow" hidden>
-            <span class="info-label">Пользователь</span>
-            <span class="info-value" id="userValue">—</span>
-          </div>
+        <div class="topbar-right">
+          <button class="star-pill" id="starBalanceBtn" type="button" title="Звёзды для магазина">
+            <span class="star-icon">⭐</span>
+            <span id="starBalance">0</span>
+          </button>
+          <button class="icon-btn" id="quizBtn" type="button" title="Пройти тест норм">
+            ⚙️
+          </button>
         </div>
-      </section>
+      </header>
 
-      <footer class="footer">
-        <span>Mini App Starter</span>
-      </footer>
-    </main>
+      <!-- Основной контент -->
+      <main class="main-scroll" id="mainScroll">
+        <!-- Вкладка: ДОМ ИГОРЯ -->
+        <section class="tab-view active" id="view-house">
+          <!-- Интерактивная Pixar-сцена -->
+          <div class="house-stage" id="houseStage" data-room="kitchen">
+            <div class="stage-bg" id="stageBg"></div>
+            <div class="stage-tint" id="stageTint"></div>
+            <div class="stage-garland" id="stageGarland" hidden></div>
 
-    <script src="./app.js"></script>
+            <!-- Бейдж комнаты и настроения -->
+            <div class="stage-top-badges">
+              <div class="room-badge" id="roomBadge">🧊 Кухня Игоря</div>
+              <div class="mood-badge" id="moodBadge">😊 Бодрый</div>
+            </div>
+
+            <!-- Купленные предметы декора внутри комнаты -->
+            <div class="room-decor-layer" id="roomDecorLayer"></div>
+
+            <!-- Реплика тамагочи -->
+            <div class="speech-bubble" id="speechBubble" hidden></div>
+
+            <!-- Плавающие эффекты (звёзды, сердечки, еда, капли, Zzz) -->
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+            <!-- Анимированный персонаж Игорь -->
+            <div class="character-wrap idle" id="characterWrap" role="button" tabindex="0" aria-label="Погладить Игоря">
+              <div class="character-shadow"></div>
+              <div class="character-body" id="characterBody">
+                <img
+                  id="igorImg"
+                  class="character-img"
+                  src="./assets/igor-avatar.webp"
+                  alt="Игорь"
+                  draggable="false"
+                />
+                <!-- Колпак для сна (появляется, когда Игорь идёт спать) -->
+                <svg class="sleep-cap" id="sleepCap" viewBox="0 0 120 80" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#3b5bdb" />
+                      <stop offset="100%" stop-color="#1e2968" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M16 56 C18 22, 58 6, 86 24 C101 33, 108 42, 112 52 C102 48, 89 48, 80 56 C62 46, 36 46, 16 56 Z"
+                    fill="url(#capGrad)"
+                    stroke="#dbe4ff"
+                    stroke-width="2"
+                  />
+                  <ellipse cx="48" cy="56" rx="34" ry="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                  <circle cx="112" cy="54" r="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                  <circle cx="48" cy="28" r="2.2" fill="#fde68a" />
+                  <circle cx="70" cy="26" r="1.8" fill="#fef3c7" />
+                  <circle cx="88" cy="36" r="2" fill="#fde68a" />
+                </svg>
+                <!-- Закрытые глаза во сне -->
+                <svg class="sleep-eyes" id="sleepEyes" viewBox="0 0 80 20" aria-hidden="true">
+                  <path d="M10 10 Q20 17 30 10" fill="none" stroke="#2d1e14" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M50 10 Q60 17 70 10" fill="none" stroke="#2d1e14" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Переключатель локаций дома -->
+          <div class="room-switcher" role="tablist" aria-label="Локации дома">
+            <button class="room-pill active" data-room="kitchen" type="button">
+              <span>🧊</span> Холодильник
+            </button>
+            <button class="room-pill" data-room="books" type="button">
+              <span>📚</span> Книги
+            </button>
+            <button class="room-pill" data-room="sleep" type="button">
+              <span>🛌</span> Кровать
+            </button>
+            <button class="room-pill" data-room="gym" type="button">
+              <span>🏋️</span> Жим
+            </button>
+          </div>
+
+          <!-- Панель активной комнаты -->
+          <div class="room-panel" id="roomPanel"></div>
+        </section>
+
+        <!-- Вкладка: КАЛЕНДАРЬ -->
+        <section class="tab-view" id="view-calendar"></section>
+
+        <!-- Вкладка: МАГАЗИН ДОМА -->
+        <section class="tab-view" id="view-shop"></section>
+
+        <!-- Вкладка: ДРУЗЬЯ -->
+        <section class="tab-view" id="view-friends"></section>
+      </main>
+
+      <!-- Плавающее нижнее меню -->
+      <nav class="bottom-nav" aria-label="Главное меню">
+        <button class="nav-btn active" data-tab="house" type="button">
+          <span class="nav-ico">🏠</span>
+          <span>Дом</span>
+        </button>
+        <button class="nav-btn" data-tab="calendar" type="button">
+          <span class="nav-ico">📅</span>
+          <span>Календарь</span>
+        </button>
+        <button class="nav-btn" data-tab="shop" type="button">
+          <span class="nav-ico">⭐</span>
+          <span>Магазин</span>
+        </button>
+        <button class="nav-btn" data-tab="friends" type="button">
+          <span class="nav-ico">👥</span>
+          <span>Друзья</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Модалка: Тест / Онбординг расчёта норм -->
+    <div class="modal-backdrop" id="onboardingModal" hidden>
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <span class="modal-kicker">Настройка дома Игоря</span>
+            <h2>Давай посчитаем твои нормы</h2>
+          </div>
+          <button class="modal-close" id="closeOnboardingBtn" type="button" aria-label="Закрыть">✕</button>
+        </div>
+        <div id="onboardingBody"></div>
+      </div>
+    </div>
+
+    <!-- Модалка: Универсальная (добавить книгу, свою еду, чат с другом, редактирование дня) -->
+    <div class="modal-backdrop" id="sheetModal" hidden>
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 id="sheetTitle">Окно</h2>
+          <button class="modal-close" id="closeSheetBtn" type="button" aria-label="Закрыть">✕</button>
+        </div>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
+
+    <!-- Тост уведомлений -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <script src="./js/foods.js?v=2"></script>
+    <script src="./js/shop.js?v=2"></script>
+    <script src="./js/store.js?v=2"></script>
+    <script src="./js/app.js?v=2"></script>
   </body>
 </html>
