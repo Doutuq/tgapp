@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Mini App — Скоро здесь что-то будет</title>
+
+    <!-- Официальный Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="screen" role="main">
+      <div class="glow" aria-hidden="true"></div>
+
+      <section class="content">
+        <div class="status-pill" id="statusPill" aria-live="polite">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Запуск…</span>
+        </div>
+
+        <div class="logo-wrap" aria-hidden="true">
+          <div class="logo-ring"></div>
+          <div class="logo-core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 10.7l-4.6 3.7L17 20l-5-3.2L7 20l1.6-5.6L4 10.7l6.1-1.9L12 3z" />
+            </svg>
+          </div>
+        </div>
+
+        <h1 class="title">Скоро здесь<br />что-то будет</h1>
+        <p class="subtitle" id="subtitle">
+          Каркас Telegram Mini App готов и ждёт первых идей.
+        </p>
+
+        <button class="action-btn" id="checkBtn" type="button">
+          Проверить Telegram SDK
+        </button>
+
+        <div class="info-card" id="infoCard" hidden>
+          <div class="info-row">
+            <span class="info-label">Среда</span>
+            <span class="info-value" id="envValue">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Платформа</span>
+            <span class="info-value" id="platformValue">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Версия SDK</span>
+            <span class="info-value" id="versionValue">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Тема</span>
+            <span class="info-value" id="themeValue">—</span>
+          </div>
+          <div class="info-row" id="userRow" hidden>
+            <span class="info-label">Пользователь</span>
+            <span class="info-value" id="userValue">—</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Mini App Starter</span>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
